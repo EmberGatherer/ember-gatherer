@@ -598,7 +598,7 @@ function setImage(el, src, fallback){
 }
 function renderCategories(){
   const nav=document.getElementById('categoryNav');
-  nav.innerHTML=categories.map(c=>`<button class="cat-btn ${selectedCategory===c?'active':''}" onclick="selectCategory(${JSON.stringify(c).replace(/"/g,'&quot;')})">${c}</button>`).join('');
+  nav.innerHTML=categories.map(c=>`<button type="button" class="cat-btn ${selectedCategory===c?'active':''}" onclick="selectCategory(${escapeHTML(JSON.stringify(c))})">${escapeHTML(c)}</button>`).join('');
 }
 function selectCategory(c){selectedCategory=c;menuPage=1;renderCategories();renderMenu();}
 function menuPhotoHTML(item){
@@ -943,8 +943,8 @@ if(paymentState==='square-return'){
 else if(paymentState==='cancelled'){
  paymentNotice.hidden=false;paymentNotice.classList.add('cancelled');paymentNotice.textContent='Your payment was not completed. Your cart is still available so you can try again.';
 }
-renderPackages();renderCategories();renderMenu();renderSmoke();renderAboutSection();
- renderGallery();renderCart();updateEstimate();
+// Initial render moved after all function definitions below
+
 
 function renderAboutSection(){
  const mount=document.getElementById('aboutSectionMount');
@@ -990,6 +990,32 @@ function renderAboutSection(){
 `;
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePackageSample();});
+
+function initEmberGatherer() {
+  const tasks = [
+    ['renderAboutSection', renderAboutSection],
+    ['renderPackages', renderPackages],
+    ['renderCategories', renderCategories],
+    ['renderMenu', renderMenu],
+    ['renderSmoke', renderSmoke],
+    ['renderGallery', renderGallery],
+    ['renderCart', renderCart],
+    ['updateEstimate', updateEstimate]
+  ];
+  for (const [name, fn] of tasks) {
+    try {
+      if (typeof fn === 'function') fn();
+    } catch (err) {
+      console.error('[Ember & Gatherer] Failed in ' + name + ':', err);
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initEmberGatherer, { once: true });
+} else {
+  initEmberGatherer();
+}
 </script>
 </body>
 </html>
