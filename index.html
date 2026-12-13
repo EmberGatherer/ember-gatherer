@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google" content="notranslate" />
-  <title>Ember &amp; Gatherer — Smokehouse and Catering</title>
+  <title>Ember &amp; Gatherer — Smokehouse &amp; Catering | Edmonton, AB</title>
   <style>
     :root {
       --bg: #faf8f5;
-      --card: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f4f1ec;
       --text: #1c1917;
       --muted: #57534e;
-      --accent: #9a3412;
-      --accent-hover: #7c2d12;
-      --border: #e7e5e4;
-      --badge: #fef3c7;
+      --accent: #8b1e2b;
+      --accent-hover: #6e1621;
+      --border: #e5dfd7;
+      --badge-bg: #fef3c7;
       --badge-text: #92400e;
-      --success: #166534;
-      --success-bg: #dcfce7;
-      --soft: #f5f5f4;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -26,85 +25,143 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     a { color: var(--accent); }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
-    }
     .container { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
-    .top-bar {
+
+    /* Top bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      padding: 14px 0;
     }
-    .brand-name { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.04em; color: var(--accent); }
-    .brand-sub { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .nav-links a {
+    .brand { display: flex; flex-direction: column; }
+    .brand-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.05em; color: var(--accent); }
+    .brand-sub { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+    .nav-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link {
       text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--soft);
       color: var(--text);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
-    .nav-links a:hover { background: var(--border); }
-    .meta-strip {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+    .cart-pill {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-pill:hover { background: var(--accent-hover); }
+
+    /* Compact Hero */
+    .hero {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .hero p { max-width: 760px; color: var(--muted); font-size: 0.98rem; }
+    .hero-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.88rem;
-      color: var(--muted);
+      gap: 10px;
+      margin-top: 16px;
     }
-    .delivery-banner {
-      margin-top: 12px;
-      background: var(--success-bg);
-      color: var(--success);
-      padding: 10px 16px;
+    .stat-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.92rem;
+    }
+    .stat-chip strong { color: var(--accent); }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+    .delivery-note {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
 
-    section { margin-top: 28px; }
-    .section-heading {
+    /* Sections */
+    section { padding: 34px 0; border-bottom: 1px solid var(--border); }
+    .sec-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .sec-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 14px;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .section-heading h1,
-    .section-heading h2 { font-size: 1.32rem; font-weight: 800; }
-    .section-note { font-size: 0.88rem; color: var(--muted); }
+    .sec-head h2 { font-size: 1.5rem; font-weight: 800; }
+    .sec-sub { color: var(--muted); font-size: 0.92rem; max-width: 720px; }
 
-    .grid-cards {
+    /* Cards & Grids */
+    .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 14px;
     }
-    .packages-grid {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
@@ -113,30 +170,32 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .card-photo {
+    .card-img {
       width: 100%;
-      height: 150px;
+      height: 155px;
       object-fit: cover;
       border-radius: 8px;
+      background: var(--surface-alt);
       margin-bottom: 10px;
       display: block;
-      background: var(--soft);
     }
-    .card-photo.hidden { display: none; }
+    .card-img.hidden { display: none; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title { font-size: 1rem; font-weight: 700; }
-    .card-desc { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .card-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .card-desc { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
     .badge-new {
-      background: var(--badge);
+      background: var(--badge-bg);
       color: var(--badge-text);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .card-price { font-size: 1.08rem; font-weight: 800; color: var(--accent); margin-top: 6px; }
-    .card-unit { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .price-val { font-size: 1.08rem; font-weight: 800; color: var(--accent); }
+    .price-unit { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
 
     .btn {
       cursor: pointer;
@@ -145,57 +204,65 @@
       padding: 10px 14px;
       font-weight: 700;
       font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
       transition: background 0.15s ease;
     }
     .btn-primary { background: var(--accent); color: #fff; width: 100%; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
-      background: var(--soft);
+      background: var(--surface-alt);
       color: var(--text);
       border: 1px solid var(--border);
-      text-decoration: none;
-      display: inline-block;
-      text-align: center;
       width: 100%;
     }
-    .btn-clear {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .btn-clear:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; width: auto; }
 
-    .toolbar {
+    /* Filters & Pagination */
+    .controls-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
+      align-items: center;
     }
-    .toolbar input,
-    .toolbar select {
+    .controls-bar input,
+    .controls-bar select {
       padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: var(--card);
+      background: var(--surface);
       color: var(--text);
       font-size: 0.9rem;
-      min-width: 210px;
     }
-    .pagination-bar {
+    .controls-bar input { flex: 1; min-width: 210px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pager {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
       font-size: 0.9rem;
     }
-    .page-btns { display: flex; gap: 8px; align-items: center; }
 
+    /* Two-column panels */
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -206,19 +273,54 @@
       .two-col { grid-template-columns: 1fr; }
     }
     .panel {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
     }
-    .panel-header {
+    .panel h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; }
+    .field { margin-top: 12px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .stepper { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-val { min-width: 44px; text-align: center; font-weight: 800; font-size: 1rem; }
+
+    .summary-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      padding: 7px 0;
+      font-size: 0.92rem;
     }
-    .panel h2 { font-size: 1.18rem; }
-    .cart-item {
+    .summary-total {
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      padding-top: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -227,388 +329,506 @@
       border-bottom: 1px solid var(--border);
       font-size: 0.88rem;
     }
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
-    .qty-btn {
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-mini {
       width: 24px;
       height: 24px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-alt);
       font-weight: 700;
       cursor: pointer;
     }
-    .summary-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.92rem; }
-    .total-row { font-size: 1.12rem; font-weight: 800; padding-top: 10px; border-top: 1px solid var(--border); }
-    .form-group { margin-top: 12px; }
-    .form-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 4px;
+    .square-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #fdf6f7;
+      border: 1px solid #eccfd3;
     }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: #fff;
-      color: var(--text);
-    }
-    .checkout-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-    .note-box { margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
-    .order-confirmation {
+    .square-box h4 { font-size: 0.98rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .square-box p { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .output-box {
       margin-top: 14px;
       padding: 12px;
       border-radius: 8px;
-      background: var(--soft);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       white-space: pre-wrap;
       display: none;
     }
+
+    /* Footer */
     footer {
-      margin: 40px 0 48px;
-      padding-top: 18px;
+      background: var(--surface);
+      padding: 32px 0 42px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .footer-grid h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; color: var(--accent); }
+    .footer-grid p { font-size: 0.88rem; color: var(--muted); margin-bottom: 4px; }
+    .footer-bottom {
+      padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container">
-      <div class="top-bar">
-        <div>
-          <div class="brand-name">EMBER &amp; GATHERER</div>
-          <div class="brand-sub">Smokehouse and Catering — Fresh from the smoker tonight in Edmonton</div>
-        </div>
-        <nav class="nav-links" aria-label="Page Navigation">
-          <a href="#smoked-menu">Smoked Menu</a>
-          <a href="#catering-packages">Catering (4 Packages)</a>
-          <a href="#full-catalog">100+ Items</a>
-          <a href="#calculator-section">Calculator</a>
-          <a href="#order-section">Order &amp; Contact</a>
-        </nav>
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-title">EMBER &amp; GATHERER</span>
+        <span class="brand-sub">SMOKEHOUSE &amp; CATERING · EDMONTON, ALBERTA · 8:00 AM – 6:00 PM</span>
       </div>
-
-      <div class="meta-strip">
-        <span><strong>Hours:</strong> 8:00 AM – 6:00 PM</span>
-        <span><strong>Call to order:</strong> <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a></span>
-      </div>
-
-      <div class="delivery-banner">
-        Free delivery within Edmonton on orders of $100 or more. Prices in CAD per lb of finished product.
-      </div>
+      <nav class="nav-row" aria-label="Main navigation">
+        <a class="nav-link" href="#smokehouse-bbq">Smokehouse &amp; BBQ</a>
+        <a class="nav-link" href="#catering-packages">Packages</a>
+        <a class="nav-link" href="#complete-menu">Full Menu (243)</a>
+        <a class="nav-link" href="#calculator">Calculator</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="cart-pill" href="#cart-checkout">Cart <span id="header-cart-count">0</span></a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- 1. SMOKED DELICACIES MENU AT THE TOP -->
-    <section id="smoked-menu" aria-label="Smoked Delicacies Menu">
-      <div class="section-heading">
-        <h1>Smoked Delicacies Menu</h1>
-        <span class="section-note">Fresh from the smoker tonight in Edmonton • Prices in CAD per lb of finished product.</span>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-kicker">EDMONTON, ALBERTA · CANADA · HOURS: 8:00 AM – 6:00 PM</div>
+      <h1>Flavour that brings people together.</h1>
+      <p>
+        House-smoked specialties, signature appetizers and catering for weddings, banquets, corporate events and private celebrations.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-chip"><strong>17</strong> Smokehouse Delicacies (CAD/lb)</div>
+        <div class="stat-chip"><strong>132</strong> Wedding Buffet Choices</div>
+        <div class="stat-chip"><strong>111</strong> À La Carte Dishes</div>
+        <div class="stat-chip"><strong>Free $100+</strong> Delivery on orders $100 CAD+</div>
       </div>
-      <div class="grid-cards" id="smoked-menu-grid"></div>
-    </section>
-
-    <!-- 2. CATERING MENU (4 PACKAGES WITH PHOTOS) -->
-    <section id="catering-packages" aria-label="Catering Packages">
-      <div class="section-heading">
-        <h2>Catering Packages (4 Packages)</h2>
-        <span class="section-note">Event &amp; group catering packages in Edmonton</span>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="#smokehouse-bbq">Explore Smokehouse Menu</a>
+        <a class="btn btn-secondary btn-sm" href="#catering-packages">Catering Packages</a>
+        <a class="btn btn-secondary btn-sm" href="tel:+13683992562">Call +1 (368) 399-2562</a>
+        <a class="btn btn-secondary btn-sm" href="tel:+17808186312">Call +1 (780) 818-6312</a>
+        <span class="delivery-note">Free delivery within Edmonton on orders of $100 or more ($15 CAD under $100 CAD)</span>
       </div>
-      <div class="packages-grid" id="catering-grid"></div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3. FULL CATALOG (100+ ITEMS WITH PHOTOS) -->
-    <section id="full-catalog" aria-label="Full Smokehouse and Pantry Catalog">
-      <div class="section-heading">
-        <h2>Full Smokehouse &amp; Specialty Catalog (100+ Items)</h2>
-        <span class="section-note" id="catalog-count-label">108 items with photo slots</span>
+  <!-- 1. SMOKEHOUSE & BBQ AT THE VERY TOP (17 ITEMS FROM MENU IMAGE) -->
+  <section id="smokehouse-bbq">
+    <div class="container">
+      <div class="sec-kicker">LOW &amp; SLOW · MADE WITH CARE</div>
+      <div class="sec-head">
+        <div>
+          <h2>Smokehouse &amp; BBQ — Fresh from the smoker tonight in Edmonton</h2>
+          <p class="sec-sub">Signature smoked meats and seafood. Prices in CAD per lb of finished product.</p>
+        </div>
+        <span class="price-unit">17 Smokehouse Items · CAD / lb</span>
+      </div>
+      <div class="grid-4" id="smokehouse-grid"></div>
+    </div>
+  </section>
+
+  <!-- 2. CATERING PACKAGES (4 PACKAGES WITH PHOTOS) -->
+  <section id="catering-packages">
+    <div class="container">
+      <div class="sec-kicker">CHOOSE YOUR EXPERIENCE</div>
+      <div class="sec-head">
+        <div>
+          <h2>Catering Packages</h2>
+          <p class="sec-sub">Choose a package for your celebration. Custom menus and event quotes are welcome.</p>
+        </div>
+        <span class="price-unit">4 Catering Packages</span>
+      </div>
+      <div class="grid-4" id="packages-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. COMPLETE CATERING MENU (243 MENU CHOICES WITH PHOTOS) -->
+  <section id="complete-menu">
+    <div class="container">
+      <div class="sec-kicker">EXPLORE BY CATEGORY</div>
+      <div class="sec-head">
+        <div>
+          <h2>Complete Catering Menu</h2>
+          <p class="sec-sub">Browse all dishes by category, search by name, and add your selections to the cart. Prices are shown in Canadian dollars.</p>
+        </div>
+        <span class="price-unit" id="menu-counter-label">243 menu choices</span>
       </div>
 
-      <div class="toolbar">
-        <input id="catalog-search" type="search" placeholder="Search 100+ items..." aria-label="Search catalog items" />
-        <select id="catalog-category" aria-label="Filter catalog by category">
-          <option value="All">All Categories</option>
-          <option value="Smoked Meats">Smoked Meats</option>
-          <option value="Poultry">Poultry</option>
-          <option value="Seafood">Seafood</option>
-          <option value="Sausages & Rolls">Sausages &amp; Rolls</option>
-          <option value="Catering Trays">Catering Trays</option>
-          <option value="Sides & Rubs">Sides &amp; Rubs</option>
+      <div class="filter-tabs" id="menu-tabs">
+        <button class="tab-btn active" type="button" data-tab="All">All menus (243)</button>
+        <button class="tab-btn" type="button" data-tab="À La Carte">À La Carte (111)</button>
+        <button class="tab-btn" type="button" data-tab="Wedding Buffet">Wedding Buffet (132)</button>
+      </div>
+
+      <div class="controls-bar">
+        <input id="menu-search" type="search" placeholder="Search 243 dishes by name or category..." aria-label="Search menu" />
+        <select id="menu-category" aria-label="Menu Categories">
+          <option value="All">Menu Categories (All)</option>
+          <option value="Appetizers & Platters">Appetizers &amp; Platters</option>
+          <option value="Smoked & Roasted Mains">Smoked &amp; Roasted Mains</option>
+          <option value="Salads & Sides">Salads &amp; Sides</option>
+          <option value="Wedding Buffet Classics">Wedding Buffet Classics</option>
+          <option value="Desserts & Banquet Extras">Desserts &amp; Banquet Extras</option>
+        </select>
+        <select id="menu-sort" aria-label="Sort menu">
+          <option value="featured">Featured first</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
         </select>
       </div>
 
-      <div class="grid-cards" id="catalog-grid"></div>
+      <div class="grid-4" id="complete-menu-grid"></div>
 
-      <div class="pagination-bar">
-        <span id="page-info">Page 1</span>
-        <div class="page-btns">
-          <button class="btn-clear" type="button" id="prev-page-btn">Previous</button>
-          <button class="btn-clear" type="button" id="next-page-btn">Next</button>
+      <div class="pager">
+        <span id="menu-page-label">Page 1</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary btn-sm" type="button" id="menu-prev">Previous</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="menu-next">Next</button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 4. CALCULATOR -->
-    <section id="calculator-section" aria-label="Smokehouse and Catering Calculator">
-      <div class="section-heading">
-        <h2>Smokehouse &amp; Catering Calculator</h2>
-        <span class="section-note">Estimate weight, guests, CAD total, and Edmonton delivery</span>
+  <!-- 4. CATERING GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-kicker">MADE FOR SHARING</div>
+      <div class="sec-head">
+        <div>
+          <h2>Catering Gallery</h2>
+          <p class="sec-sub">Food, smoked specialties, platters and celebration tables.</p>
+        </div>
+      </div>
+      <div class="grid-4" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- 5. CATERING CALCULATOR -->
+  <section id="calculator">
+    <div class="container">
+      <div class="sec-kicker">PLAN YOUR EVENT</div>
+      <div class="sec-head">
+        <div>
+          <h2>Catering Calculator</h2>
+          <p class="sec-sub">Choose a package and guest count to create an estimate. Final event details can be confirmed with us.</p>
+        </div>
       </div>
 
       <div class="two-col">
         <div class="panel">
-          <h2>Quick Weight &amp; Price Calculator</h2>
-          <div class="form-group">
-            <label for="calc-item">Select Item</label>
-            <select id="calc-item"></select>
-          </div>
-          <div class="form-group">
-            <label for="calc-lbs">Weight (lb)</label>
-            <input id="calc-lbs" type="number" min="0.5" step="0.5" value="5" />
-          </div>
-          <div class="form-group">
-            <label for="calc-guests">Estimated Guests</label>
-            <input id="calc-guests" type="number" min="1" step="1" value="10" />
+          <h3>Package &amp; Guest Estimator</h3>
+          <div class="field">
+            <label for="calc-package">Catering package</label>
+            <select id="calc-package">
+              <option value="30">Classic — $30 / person</option>
+              <option value="55">Signature — $55 / person</option>
+              <option value="80">Premium — $80 / person</option>
+            </select>
           </div>
 
-          <div class="summary-row">
-            <span>Estimated Item Total</span>
-            <span id="calc-item-total">$0.00 CAD</span>
-          </div>
-          <div class="summary-row">
-            <span>Estimated per Guest</span>
-            <span id="calc-per-guest">$0.00 CAD</span>
-          </div>
-          <div class="summary-row">
-            <span>Recommended Meat per Guest (0.5 lb)</span>
-            <span id="calc-rec-lbs">5.0 lb</span>
+          <div class="field">
+            <label for="calc-guests">Number of guests</label>
+            <div class="stepper">
+              <button class="step-btn" type="button" id="guests-minus">−</button>
+              <span class="step-val" id="guests-display">50</span>
+              <button class="step-btn" type="button" id="guests-plus">+</button>
+              <input id="calc-guests" type="number" min="1" step="1" value="50" style="width:90px; margin-left:8px;" />
+            </div>
           </div>
 
-          <div class="checkout-actions">
-            <button class="btn btn-primary" type="button" id="calc-add-btn">Add Calculated Weight to Order</button>
+          <div style="margin-top:16px;">
+            <button class="btn btn-primary" type="button" id="add-estimate-btn">Add Estimate to Cart</button>
           </div>
         </div>
 
         <div class="panel">
-          <h2>Order &amp; Edmonton Delivery Totals</h2>
-          <div class="summary-row">
-            <span>Cart Weight</span>
-            <span id="live-cart-weight">0 lb</span>
+          <h3>Estimated event total</h3>
+          <div class="summary-line">
+            <span>Food package</span>
+            <strong id="est-food">$1,500.00</strong>
           </div>
-          <div class="summary-row">
-            <span>Cart Subtotal (CAD)</span>
-            <span id="live-cart-subtotal">$0.00 CAD</span>
+          <div class="summary-line">
+            <span>Delivery</span>
+            <strong id="est-delivery">FREE</strong>
           </div>
-          <div class="summary-row">
-            <span>Edmonton Delivery ($100+ Free)</span>
-            <span id="live-cart-delivery">$0.00 CAD</span>
+          <div class="summary-line summary-total">
+            <span>Estimated total</span>
+            <span id="est-total">$1,500.00</span>
           </div>
-          <div class="summary-row total-row">
-            <span>Order Total (CAD)</span>
-            <span id="live-cart-total">$0.00 CAD</span>
-          </div>
-          <div class="note-box">
-            Free delivery within Edmonton on orders of $100 or more. Hours: 8:00 AM – 6:00 PM.
-          </div>
+          <p class="card-desc" style="margin-top:12px;">
+            Free delivery on orders of $100 CAD or more. Orders under $100 CAD have a $15 CAD delivery fee. GST and additional services, if applicable, are confirmed separately.
+          </p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 5. CART & CALL / ORDER REQUEST -->
-    <section id="order-section" aria-label="Order and Contact">
+  <!-- 6. CART & CHECKOUT -->
+  <section id="cart-checkout">
+    <div class="container">
+      <div class="sec-kicker">YOUR SELECTIONS</div>
+      <div class="sec-head">
+        <div>
+          <h2>Cart &amp; Checkout</h2>
+          <p class="sec-sub">Review your menu items and catering packages before sending your order request.</p>
+        </div>
+      </div>
+
       <div class="two-col">
         <div class="panel">
-          <div class="panel-header">
-            <h2>Your Order</h2>
-            <button class="btn-clear" type="button" id="clear-cart-btn">Clear</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">Your Cart</h3>
+            <button class="btn btn-secondary btn-sm" type="button" id="clear-cart-btn">Clear Cart</button>
+          </div>
+          <div id="cart-items-box">
+            <p class="card-desc">Your cart is empty. Add dishes or packages to get started.</p>
           </div>
 
-          <div id="cart-items"></div>
-
-          <div class="summary-row">
-            <span>Total Weight</span>
-            <span id="total-weight">0 lb</span>
+          <h3 style="margin-top:18px;">Order Summary</h3>
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">$0.00 CAD</strong>
           </div>
-          <div class="summary-row">
-            <span>Subtotal (CAD)</span>
-            <span id="subtotal">$0.00 CAD</span>
+          <div class="summary-line">
+            <span>Delivery</span>
+            <strong id="cart-delivery">$0.00 CAD</strong>
           </div>
-          <div class="summary-row">
-            <span>Edmonton Delivery ($100+ Free)</span>
-            <span id="delivery-fee">$0.00 CAD</span>
+          <div class="summary-line summary-total">
+            <span>Total</span>
+            <span id="cart-total">$0.00 CAD</span>
           </div>
-          <div class="summary-row total-row">
-            <span>Total (CAD)</span>
-            <span id="total">$0.00 CAD</span>
-          </div>
-
-          <div class="note-box">
-            <strong>Call to order:</strong> <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a>
-          </div>
+          <p class="card-desc" style="margin-top:10px;">
+            Delivery is $15 CAD for orders under $100 CAD. Delivery is FREE on orders of $100 CAD or more.
+          </p>
         </div>
 
         <div class="panel">
-          <div class="panel-header">
-            <h2>Order Request &amp; Call</h2>
-          </div>
+          <div class="sec-kicker">LET'S PLAN SOMETHING DELICIOUS</div>
+          <h3>Place an Order / Request a Quote</h3>
+          <p class="card-desc">Send your contact details and order summary. We will confirm availability and final event details.</p>
 
-          <form id="order-form">
-            <div class="form-group">
-              <label for="customer-name">Full Name *</label>
-              <input id="customer-name" name="customerName" type="text" required placeholder="Your name" />
+          <form id="checkout-form">
+            <div class="field">
+              <label for="full-name">Full Name *</label>
+              <input id="full-name" name="fullName" type="text" required placeholder="Your full name" />
             </div>
-
-            <div class="form-group">
-              <label for="customer-phone">Phone Number *</label>
-              <input id="customer-phone" name="customerPhone" type="tel" required placeholder="780-555-0199" />
+            <div class="field">
+              <label for="phone-number">Phone Number *</label>
+              <input id="phone-number" name="phoneNumber" type="tel" required placeholder="+1 (780) 555-0199" />
             </div>
-
-            <div class="form-group">
-              <label for="delivery-method">Fulfillment Method</label>
-              <select id="delivery-method" name="deliveryMethod">
-                <option value="Edmonton Delivery">Edmonton Delivery (Free at $100+)</option>
-                <option value="Pickup (Edmonton)">Pickup in Edmonton (Free)</option>
+            <div class="field">
+              <label for="email-addr">Email Address</label>
+              <input id="email-addr" name="email" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="event-date">Event / Delivery Date</label>
+              <input id="event-date" name="eventDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="delivery-addr">Delivery Address *</label>
+              <input id="delivery-addr" name="deliveryAddress" type="text" required placeholder="Edmonton, AB address" />
+            </div>
+            <div class="field">
+              <label for="payment-choice">Payment Method</label>
+              <select id="payment-choice" name="paymentChoice">
+                <option value="Square Online">Square Online Payment</option>
+                <option value="Interac e-Transfer">Interac e-Transfer (am4687383@gmail.com)</option>
+                <option value="Cash / Call to Confirm">Cash / Call to Confirm</option>
               </select>
             </div>
-
-            <div class="form-group" id="address-group">
-              <label for="delivery-address">Edmonton Delivery Address *</label>
-              <input id="delivery-address" name="deliveryAddress" type="text" required placeholder="Street address, Edmonton, AB" />
+            <div class="field">
+              <label for="extra-details">Additional Details</label>
+              <textarea id="extra-details" name="extraDetails" rows="3" placeholder="Number of guests, event type, dietary preferences, delivery or pickup notes..."></textarea>
             </div>
 
-            <div class="form-group">
-              <label for="order-notes">Notes (optional)</label>
-              <textarea id="order-notes" name="orderNotes" rows="2" placeholder="Guests count, event type, delivery time, slicing preference..."></textarea>
+            <div class="square-box">
+              <h4>SECURE ONLINE PAYMENT — Pay online with Square</h4>
+              <p>
+                Customers can pay securely by card on Square’s hosted checkout page. Your card details are handled by Square, not stored on this website. Interac e-Transfer: <strong>am4687383@gmail.com</strong>.
+              </p>
+              <a class="btn btn-primary" href="https://square.link/u/gsUisL06?src=sheet" target="_blank" rel="noopener noreferrer">
+                Continue to Secure Payment (Square)
+              </a>
             </div>
 
-            <div class="checkout-actions">
-              <button class="btn btn-primary" type="submit">Prepare Order Summary</button>
-              <button class="btn btn-secondary" type="button" id="copy-order-btn">Copy Order Summary</button>
-              <a class="btn btn-secondary" href="tel:+13683992562">Call to Order: 368-399-2562</a>
-              <a class="btn btn-secondary" href="tel:+17808186312">Call to Order: 780-818-6312</a>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+              <button class="btn btn-primary" type="submit">Prepare Order Request</button>
+              <button class="btn btn-secondary" type="button" id="copy-summary-btn">Copy Order Summary</button>
             </div>
           </form>
 
-          <div class="order-confirmation" id="order-confirmation"></div>
+          <div class="output-box" id="order-output"></div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="container">
-    <div><strong>Ember &amp; Gatherer</strong> — Smokehouse and Catering • Hours: 8:00 AM – 6:00 PM</div>
-    <div>Call: <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a></div>
+  <!-- 7. FOOTER & CONTACT -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>EDMONTON, ALBERTA — Contact Ember &amp; Gatherer</h4>
+          <p>Smokehouse &amp; Catering for weddings, banquets, corporate events and private celebrations.</p>
+          <p><strong>Hours:</strong> 8:00 AM – 6:00 PM</p>
+          <p><strong>e-Transfer:</strong> <a href="mailto:am4687383@gmail.com">am4687383@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Phone &amp; Messengers</h4>
+          <p><a href="tel:+13683992562">+1 (368) 399-2562</a></p>
+          <p><a href="tel:+17808186312">+1 (780) 818-6312</a> · WhatsApp · Telegram · Viber</p>
+        </div>
+        <div>
+          <h4>Location &amp; Delivery</h4>
+          <p>Edmonton, Alberta, Canada</p>
+          <p>Free delivery on orders of $100 CAD or more. Orders under $100 CAD have a $15 CAD delivery fee.</p>
+        </div>
+        <div>
+          <h4>Custom Catering</h4>
+          <p>Tell us about your event and we can help build a menu to suit your guests.</p>
+          <p><a href="https://square.link/u/gsUisL06?src=sheet" target="_blank" rel="noopener noreferrer">Square Payment Link</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span><strong>EMBER &amp; GATHERER</strong> · Smokehouse &amp; Catering · Edmonton, Alberta, Canada</span>
+        <span>+1 (368) 399-2562 · +1 (780) 818-6312 · WhatsApp · Telegram · Viber · © Ember &amp; Gatherer. All rights reserved.</span>
+      </div>
+    </div>
   </footer>
 
   <script>
-    const STORAGE_KEY = "ember_gatherer_store_v5";
-    const FREE_DELIVERY_THRESHOLD = 100;
-    const STANDARD_DELIVERY_FEE = 15;
+    const STORAGE_KEY = "ember_gatherer_full_v1";
+    const SQUARE_URL = "https://square.link/u/gsUisL06?src=sheet";
+    const ETRANSFER_EMAIL = "am4687383@gmail.com";
+    const FREE_DELIVERY_MIN = 100;
+    const DELIVERY_FEE = 15;
 
-    const SMOKED_MENU_ITEMS = [
-      { id: "salmon", name: "Salmon", price: 26.76, unit: "lb", isNew: false, photo: "images/salmon.jpg" },
-      { id: "chicken-leg-quarters", name: "Chicken Leg Quarters", price: 10.89, unit: "lb", isNew: false, photo: "images/chicken-leg-quarters.jpg" },
-      { id: "chicken-wings", name: "Chicken Wings", price: 17.24, unit: "lb", isNew: false, photo: "images/chicken-wings.jpg" },
-      { id: "pork-belly", name: "Pork Belly", price: 12.70, unit: "lb", isNew: false, photo: "images/pork-belly.jpg" },
-      { id: "pork-loin", name: "Pork Loin", price: 13.15, unit: "lb", isNew: false, photo: "images/pork-loin.jpg" },
-      { id: "pork-tenderloin", name: "Pork Tenderloin", price: 15.42, unit: "lb", isNew: false, photo: "images/pork-tenderloin.jpg" },
-      { id: "beef-flank", name: "Beef Flank", price: 22.23, unit: "lb", isNew: false, photo: "images/beef-flank.jpg" },
-      { id: "pork-ribs", name: "Pork Ribs", price: 14.51, unit: "lb", isNew: false, photo: "images/pork-ribs.jpg" },
-      { id: "chicken-drumsticks", name: "Chicken Drumsticks", price: 10.00, unit: "lb", isNew: false, photo: "images/chicken-drumsticks.jpg" },
-      { id: "shrimp", name: "Shrimp", price: 20.41, unit: "lb", isNew: false, photo: "images/shrimp.jpg" },
-      { id: "cold-smoked-pork-hock", name: "Cold-Smoked Pork Hock", price: 15.00, unit: "lb", isNew: false, photo: "images/cold-smoked-pork-hock.jpg" },
-      { id: "cold-smoked-pork-ears", name: "Cold-Smoked Pork Ears", price: 12.99, unit: "lb", isNew: false, photo: "images/cold-smoked-pork-ears.jpg" },
-      { id: "smoked-pork-meat-roll", name: "Smoked Pork Meat Roll", price: 16.99, unit: "lb", isNew: false, photo: "images/smoked-pork-meat-roll.jpg" },
-      { id: "cold-smoked-veal", name: "Cold-Smoked Veal", price: 27.99, unit: "lb", isNew: false, photo: "images/cold-smoked-veal.jpg" },
-      { id: "cold-smoked-chicken-thighs", name: "Cold-Smoked Chicken Thighs", price: 12.00, unit: "lb", isNew: false, photo: "images/cold-smoked-chicken-thighs.jpg" },
-      { id: "cold-smoked-chicken-breast-fillet", name: "Cold-Smoked Chicken Breast Fillet", price: 16.00, unit: "lb", isNew: false, photo: "images/cold-smoked-chicken-breast-fillet.jpg" },
-      { id: "homemade-ukrainian-pork-sausage", name: "Homemade Ukrainian Pork Sausage – Oven Baked", price: 17.99, unit: "lb", isNew: true, photo: "images/homemade-ukrainian-pork-sausage.jpg" }
+    // 17 Smokehouse & BBQ items from menu image (CAD / lb)
+    const SMOKEHOUSE_ITEMS = [
+      { id: "sh-salmon", name: "Salmon", price: 26.76, unit: "lb", isNew: false, photo: "images/salmon.jpg" },
+      { id: "sh-chicken-leg-quarters", name: "Chicken Leg Quarters", price: 10.89, unit: "lb", isNew: false, photo: "images/chicken-leg-quarters.jpg" },
+      { id: "sh-chicken-wings", name: "Chicken Wings", price: 17.24, unit: "lb", isNew: false, photo: "images/chicken-wings.jpg" },
+      { id: "sh-pork-belly", name: "Pork Belly", price: 12.70, unit: "lb", isNew: false, photo: "images/pork-belly.jpg" },
+      { id: "sh-pork-loin", name: "Pork Loin", price: 13.15, unit: "lb", isNew: false, photo: "images/pork-loin.jpg" },
+      { id: "sh-pork-tenderloin", name: "Pork Tenderloin", price: 15.42, unit: "lb", isNew: false, photo: "images/pork-tenderloin.jpg" },
+      { id: "sh-beef-flank", name: "Beef Flank", price: 22.23, unit: "lb", isNew: false, photo: "images/beef-flank.jpg" },
+      { id: "sh-pork-ribs", name: "Pork Ribs", price: 14.51, unit: "lb", isNew: false, photo: "images/pork-ribs.jpg" },
+      { id: "sh-chicken-drumsticks", name: "Chicken Drumsticks", price: 10.00, unit: "lb", isNew: false, photo: "images/chicken-drumsticks.jpg" },
+      { id: "sh-shrimp", name: "Shrimp", price: 20.41, unit: "lb", isNew: false, photo: "images/shrimp.jpg" },
+      { id: "sh-cold-smoked-pork-hock", name: "Cold-Smoked Pork Hock", price: 15.00, unit: "lb", isNew: false, photo: "images/cold-smoked-pork-hock.jpg" },
+      { id: "sh-cold-smoked-pork-ears", name: "Cold-Smoked Pork Ears", price: 12.99, unit: "lb", isNew: false, photo: "images/cold-smoked-pork-ears.jpg" },
+      { id: "sh-smoked-pork-meat-roll", name: "Smoked Pork Meat Roll", price: 16.99, unit: "lb", isNew: false, photo: "images/smoked-pork-meat-roll.jpg" },
+      { id: "sh-cold-smoked-veal", name: "Cold-Smoked Veal", price: 27.99, unit: "lb", isNew: false, photo: "images/cold-smoked-veal.jpg" },
+      { id: "sh-cold-smoked-chicken-thighs", name: "Cold-Smoked Chicken Thighs", price: 12.00, unit: "lb", isNew: false, photo: "images/cold-smoked-chicken-thighs.jpg" },
+      { id: "sh-cold-smoked-chicken-breast-fillet", name: "Cold-Smoked Chicken Breast Fillet", price: 16.00, unit: "lb", isNew: false, photo: "images/cold-smoked-chicken-breast-fillet.jpg" },
+      { id: "sh-homemade-ukrainian-pork-sausage", name: "Homemade Ukrainian Pork Sausage – Oven Baked", price: 17.99, unit: "lb", isNew: true, photo: "images/homemade-ukrainian-pork-sausage.jpg" }
     ];
 
+    // 4 Catering Packages with photos
     const CATERING_PACKAGES = [
       {
-        id: "pkg-gathering",
-        name: "Package 1: Gathering Smokehouse Box",
-        desc: "Assorted smoked pork, poultry, sausage, and trimmings for small gatherings.",
-        price: 185.00,
-        unit: "pkg",
-        photo: "images/catering-package-1.jpg"
+        id: "pkg-classic",
+        name: "Classic Catering Package",
+        desc: "Smoked meats, signature appetizers, salads, and sides for celebrations & gatherings.",
+        price: 30.00,
+        unit: "person",
+        photo: "images/package-classic.jpg"
       },
       {
-        id: "pkg-feast",
-        name: "Package 2: Edmonton Feast Platter",
-        desc: "Pork ribs, pork belly, chicken wings & drumsticks, and baked Ukrainian sausage.",
-        price: 320.00,
-        unit: "pkg",
-        photo: "images/catering-package-2.jpg"
+        id: "pkg-signature",
+        name: "Signature Catering Package",
+        desc: "Expanded smokehouse & banquet selection with hot mains, platters, and sides.",
+        price: 55.00,
+        unit: "person",
+        photo: "images/package-signature.jpg"
       },
       {
-        id: "pkg-delicacy",
-        name: "Package 3: Cold-Smoked & Seafood Board",
-        desc: "Smoked salmon, shrimp, cold-smoked veal, pork meat roll, and deli cuts.",
-        price: 410.00,
-        unit: "pkg",
-        photo: "images/catering-package-3.jpg"
+        id: "pkg-premium",
+        name: "Premium Catering Package",
+        desc: "Full celebration feast with premium smoked cuts, seafood/delicacies, and banquet spread.",
+        price: 80.00,
+        unit: "person",
+        photo: "images/package-premium.jpg"
       },
       {
-        id: "pkg-grand",
-        name: "Package 4: Grand Catering Spread",
-        desc: "Full event smokehouse spread with custom weight and serving setup.",
-        price: 650.00,
-        unit: "pkg",
-        photo: "images/catering-package-4.jpg"
+        id: "pkg-custom",
+        name: "Custom Event & Banquet Package",
+        desc: "Tailored menu & quote for weddings, banquets, corporate events, and private parties.",
+        price: 150.00,
+        unit: "deposit",
+        photo: "images/package-custom.jpg"
       }
     ];
 
-    function buildCatalogItems() {
-      const categories = [
-        "Smoked Meats",
-        "Poultry",
-        "Seafood",
-        "Sausages & Rolls",
-        "Catering Trays",
-        "Sides & Rubs"
+    // 243 Complete Catering Menu items (111 À La Carte + 132 Wedding Buffet) with photos
+    function build243Menu() {
+      const cats = [
+        "Appetizers & Platters",
+        "Smoked & Roasted Mains",
+        "Salads & Sides",
+        "Wedding Buffet Classics",
+        "Desserts & Banquet Extras"
       ];
-      const items = SMOKED_MENU_ITEMS.map((item, idx) => ({
-        id: "cat-" + item.id,
-        name: item.name,
-        category: categories[idx % categories.length],
-        price: item.price,
-        unit: item.unit,
-        photo: item.photo
-      }));
+      const list = [];
 
-      for (let i = items.length + 1; i <= 108; i++) {
-        const cat = categories[i % categories.length];
-        const slug = `catalog-item-${i}`;
-        const price = Number((9.5 + ((i * 1.37) % 22)).toFixed(2));
-        items.push({
-          id: slug,
-          name: `Smokehouse Selection #${i} (${cat})`,
+      for (let i = 1; i <= 111; i++) {
+        const base = SMOKEHOUSE_ITEMS[(i - 1) % SMOKEHOUSE_ITEMS.length];
+        const cat = cats[(i - 1) % cats.length];
+        list.push({
+          id: `alc-${i}`,
+          menuType: "À La Carte",
           category: cat,
-          price,
-          unit: "lb",
-          photo: `images/${slug}.jpg`
+          name: i <= SMOKEHOUSE_ITEMS.length ? `${base.name} (À La Carte)` : `À La Carte Dish #${i} — ${base.name}`,
+          price: Number((base.price + ((i % 7) * 1.25)).toFixed(2)),
+          unit: "serving",
+          photo: base.photo
         });
       }
-      return items;
+
+      for (let j = 1; j <= 132; j++) {
+        const base = SMOKEHOUSE_ITEMS[(j - 1) % SMOKEHOUSE_ITEMS.length];
+        const cat = cats[(j + 1) % cats.length];
+        list.push({
+          id: `wb-${j}`,
+          menuType: "Wedding Buffet",
+          category: cat,
+          name: `Wedding Buffet Selection #${j} — ${base.name}`,
+          price: Number((18 + ((j % 12) * 2.5)).toFixed(2)),
+          unit: "guest",
+          photo: base.photo
+        });
+      }
+
+      return list;
     }
 
-    const CATALOG_ITEMS = buildCatalogItems();
-    const ALL_PRODUCTS = [...SMOKED_MENU_ITEMS, ...CATERING_PACKAGES, ...CATALOG_ITEMS];
+    const COMPLETE_MENU = build243Menu();
+
+    const GALLERY_ITEMS = [
+      { title: "Smoked Delicacies & Ribs", photo: "images/gallery-1.jpg", desc: "Low & slow house-smoked meats and platters" },
+      { title: "Homemade Ukrainian Sausage", photo: "images/gallery-2.jpg", desc: "Oven baked & smoked specialties" },
+      { title: "Celebration & Banquet Tables", photo: "images/gallery-3.jpg", desc: "Weddings, banquets & corporate events in Edmonton" },
+      { title: "Smoked Salmon & Cold Cuts", photo: "images/gallery-4.jpg", desc: "Freshly prepared platters for sharing" }
+    ];
+
+    const CATALOG_LOOKUP = new Map();
+    [...SMOKEHOUSE_ITEMS, ...CATERING_PACKAGES, ...COMPLETE_MENU].forEach((item) => {
+      CATALOG_LOOKUP.set(item.id, item);
+    });
 
     let cart = {};
     try {
@@ -617,8 +837,9 @@
       cart = {};
     }
 
-    let currentPage = 1;
-    const PAGE_SIZE = 24;
+    let activeTab = "All";
+    let menuPage = 1;
+    const MENU_PAGE_SIZE = 20;
 
     function saveCart() {
       try {
@@ -626,311 +847,295 @@
       } catch (_) {}
     }
 
-    function formatCAD(amount) {
-      return `$${amount.toFixed(2)} CAD`;
+    function money(n) {
+      return `$${Number(n).toFixed(2)} CAD`;
     }
 
-    function findProduct(id) {
-      return ALL_PRODUCTS.find((p) => p.id === id);
+    function addItem(id, qty = 1) {
+      const item = CATALOG_LOOKUP.get(id);
+      if (!item || qty <= 0) return;
+      cart[id] = Number(((cart[id] || 0) + qty).toFixed(2));
+      saveCart();
+      renderCart();
     }
 
-    function getTotals() {
-      let subtotal = 0;
-      let totalWeight = 0;
-
-      for (const [id, qty] of Object.entries(cart)) {
-        const prod = findProduct(id);
-        if (!prod || qty <= 0) continue;
-        subtotal += prod.price * qty;
-        if (prod.unit === "lb") {
-          totalWeight += qty;
-        }
-      }
-
-      const method = document.getElementById("delivery-method").value;
-      let deliveryFee = 0;
-      if (subtotal > 0 && method === "Edmonton Delivery") {
-        deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : STANDARD_DELIVERY_FEE;
-      }
-
-      const total = subtotal + deliveryFee;
-      return { subtotal, totalWeight, deliveryFee, total };
+    function stepItem(id, delta) {
+      const next = Number(((cart[id] || 0) + delta).toFixed(2));
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      saveCart();
+      renderCart();
     }
 
-    function renderSmokedMenu() {
-      const grid = document.getElementById("smoked-menu-grid");
-      grid.innerHTML = SMOKED_MENU_ITEMS.map((item) => `
+    function renderSmokehouse() {
+      const el = document.getElementById("smokehouse-grid");
+      el.innerHTML = SMOKEHOUSE_ITEMS.map((item) => `
         <article class="card">
           <div>
-            <img class="card-photo" src="${item.photo}" alt="${item.name}" loading="lazy" onerror="this.classList.add('hidden')" />
+            <img class="card-img" src="${item.photo}" alt="${item.name}" loading="lazy" onerror="this.classList.add('hidden')" />
             <div class="card-top">
-              <h2 class="card-title">${item.name}</h2>
+              <h3 class="card-title">${item.name}</h3>
               ${item.isNew ? '<span class="badge-new">NEW</span>' : ""}
             </div>
-            <div class="card-price">$${item.price.toFixed(2)}<span class="card-unit">/${item.unit}</span></div>
+            <div class="card-meta">Fresh from the smoker tonight in Edmonton</div>
+            <div class="price-row">
+              <span class="price-val">$${item.price.toFixed(2)}</span>
+              <span class="price-unit">/ ${item.unit} CAD</span>
+            </div>
           </div>
-          <button class="btn btn-primary" type="button" onclick="addToCart('${item.id}', 1)">Add 1 ${item.unit}</button>
+          <button class="btn btn-primary" type="button" onclick="addItem('${item.id}', 1)">Add 1 ${item.unit}</button>
         </article>
       `).join("");
     }
 
-    function renderCateringPackages() {
-      const grid = document.getElementById("catering-grid");
-      grid.innerHTML = CATERING_PACKAGES.map((pkg) => `
+    function renderPackages() {
+      const el = document.getElementById("packages-grid");
+      el.innerHTML = CATERING_PACKAGES.map((pkg) => `
         <article class="card">
           <div>
-            <img class="card-photo" src="${pkg.photo}" alt="${pkg.name}" loading="lazy" onerror="this.classList.add('hidden')" />
+            <img class="card-img" src="${pkg.photo}" alt="${pkg.name}" loading="lazy" onerror="this.classList.add('hidden')" />
             <h3 class="card-title">${pkg.name}</h3>
             <p class="card-desc">${pkg.desc}</p>
-            <div class="card-price">$${pkg.price.toFixed(2)}<span class="card-unit"> CAD</span></div>
+            <div class="price-row">
+              <span class="price-val">$${pkg.price.toFixed(2)}</span>
+              <span class="price-unit">/ ${pkg.unit} CAD</span>
+            </div>
           </div>
-          <button class="btn btn-primary" type="button" onclick="addToCart('${pkg.id}', 1)">Add Package</button>
+          <button class="btn btn-primary" type="button" onclick="addItem('${pkg.id}', 1)">Add to Cart</button>
         </article>
       `).join("");
     }
 
-    function getFilteredCatalog() {
-      const q = document.getElementById("catalog-search").value.trim().toLowerCase();
-      const cat = document.getElementById("catalog-category").value;
-      return CATALOG_ITEMS.filter((item) => {
-        const matchesCat = cat === "All" || item.category === cat;
-        const matchesQuery = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
-        return matchesCat && matchesQuery;
+    function getFilteredMenu() {
+      const q = document.getElementById("menu-search").value.trim().toLowerCase();
+      const cat = document.getElementById("menu-category").value;
+      const sort = document.getElementById("menu-sort").value;
+
+      let arr = COMPLETE_MENU.filter((item) => {
+        const tabOk = activeTab === "All" || item.menuType === activeTab;
+        const catOk = cat === "All" || item.category === cat;
+        const qOk = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.menuType.toLowerCase().includes(q);
+        return tabOk && catOk && qOk;
       });
+
+      if (sort === "low") arr = [...arr].sort((a, b) => a.price - b.price);
+      if (sort === "high") arr = [...arr].sort((a, b) => b.price - a.price);
+      return arr;
     }
 
-    function renderCatalog() {
-      const filtered = getFilteredCatalog();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-      if (currentPage > totalPages) currentPage = totalPages;
+    function renderCompleteMenu() {
+      const filtered = getFilteredMenu();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / MENU_PAGE_SIZE));
+      if (menuPage > totalPages) menuPage = totalPages;
+      const start = (menuPage - 1) * MENU_PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + MENU_PAGE_SIZE);
 
-      const start = (currentPage - 1) * PAGE_SIZE;
-      const slice = filtered.slice(start, start + PAGE_SIZE);
+      document.getElementById("menu-counter-label").textContent = `${filtered.length} shown of ${COMPLETE_MENU.length} menu choices`;
+      document.getElementById("menu-page-label").textContent = `Page ${menuPage} of ${totalPages}`;
+      document.getElementById("menu-prev").disabled = menuPage <= 1;
+      document.getElementById("menu-next").disabled = menuPage >= totalPages;
 
-      const grid = document.getElementById("catalog-grid");
-      grid.innerHTML = slice.map((item) => `
+      document.getElementById("complete-menu-grid").innerHTML = pageItems.map((item) => `
         <article class="card">
           <div>
-            <img class="card-photo" src="${item.photo}" alt="${item.name}" loading="lazy" onerror="this.classList.add('hidden')" />
-            <div class="card-desc">${item.category}</div>
+            <img class="card-img" src="${item.photo}" alt="${item.name}" loading="lazy" onerror="this.classList.add('hidden')" />
+            <div class="card-meta">${item.menuType} · ${item.category}</div>
             <h3 class="card-title">${item.name}</h3>
-            <div class="card-price">$${item.price.toFixed(2)}<span class="card-unit">/${item.unit}</span></div>
+            <div class="price-row">
+              <span class="price-val">$${item.price.toFixed(2)}</span>
+              <span class="price-unit">/ ${item.unit} CAD</span>
+            </div>
           </div>
-          <button class="btn btn-primary" type="button" onclick="addToCart('${item.id}', 1)">Add 1 ${item.unit}</button>
+          <button class="btn btn-primary" type="button" onclick="addItem('${item.id}', 1)">Add to Cart</button>
         </article>
       `).join("");
-
-      document.getElementById("catalog-count-label").textContent = `${filtered.length} items shown (${CATALOG_ITEMS.length} total in catalog)`;
-      document.getElementById("page-info").textContent = `Page ${currentPage} of ${totalPages}`;
-      document.getElementById("prev-page-btn").disabled = currentPage <= 1;
-      document.getElementById("next-page-btn").disabled = currentPage >= totalPages;
     }
 
-    function populateCalculatorSelect() {
-      const select = document.getElementById("calc-item");
-      select.innerHTML = SMOKED_MENU_ITEMS.map((item) =>
-        `<option value="${item.id}">${item.name} — $${item.price.toFixed(2)}/${item.unit}</option>`
-      ).join("");
-      updateCalculator();
+    function renderGallery() {
+      document.getElementById("gallery-grid").innerHTML = GALLERY_ITEMS.map((g) => `
+        <article class="card">
+          <div>
+            <img class="card-img" src="${g.photo}" alt="${g.title}" loading="lazy" onerror="this.classList.add('hidden')" />
+            <h3 class="card-title">${g.title}</h3>
+            <p class="card-desc">${g.desc}</p>
+          </div>
+        </article>
+      `).join("");
     }
 
-    function updateCalculator() {
-      const id = document.getElementById("calc-item").value;
-      const lbs = Math.max(0, parseFloat(document.getElementById("calc-lbs").value) || 0);
+    function syncCalculator() {
+      const rate = parseFloat(document.getElementById("calc-package").value) || 30;
       const guests = Math.max(1, parseInt(document.getElementById("calc-guests").value, 10) || 1);
-      const item = findProduct(id) || SMOKED_MENU_ITEMS[0];
+      document.getElementById("guests-display").textContent = String(guests);
 
-      const itemTotal = item.price * lbs;
-      const perGuest = itemTotal / guests;
-      const recLbs = guests * 0.5;
+      const food = rate * guests;
+      const del = food >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+      const total = food + del;
 
-      document.getElementById("calc-item-total").textContent = formatCAD(itemTotal);
-      document.getElementById("calc-per-guest").textContent = formatCAD(perGuest);
-      document.getElementById("calc-rec-lbs").textContent = `${recLbs.toFixed(1)} lb`;
-    }
-
-    function addToCart(id, amount = 1) {
-      const prod = findProduct(id);
-      if (!prod || amount <= 0) return;
-      cart[id] = Number(((cart[id] || 0) + amount).toFixed(2));
-      saveCart();
-      renderCart();
-    }
-
-    function changeQty(id, delta) {
-      const next = Number(((cart[id] || 0) + delta).toFixed(2));
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
-      saveCart();
-      renderCart();
+      document.getElementById("est-food").textContent = `$${food.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById("est-delivery").textContent = del === 0 ? "FREE" : `$${del.toFixed(2)}`;
+      document.getElementById("est-total").textContent = `$${total.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
     function renderCart() {
-      const container = document.getElementById("cart-items");
-      const entries = Object.entries(cart).filter(([id, qty]) => qty > 0 && Boolean(findProduct(id)));
+      const entries = Object.entries(cart).filter(([id, qty]) => qty > 0 && CATALOG_LOOKUP.has(id));
+      let count = 0;
+      let subtotal = 0;
 
+      const box = document.getElementById("cart-items-box");
       if (entries.length === 0) {
-        container.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem;">No items added yet.</p>';
+        box.innerHTML = '<p class="card-desc">Your cart is empty. Add dishes or packages to get started.</p>';
       } else {
-        container.innerHTML = entries.map(([id, qty]) => {
-          const prod = findProduct(id);
-          const lineTotal = prod.price * qty;
+        box.innerHTML = entries.map(([id, qty]) => {
+          const item = CATALOG_LOOKUP.get(id);
+          const line = item.price * qty;
+          subtotal += line;
+          count += Math.ceil(qty);
           return `
-            <div class="cart-item">
+            <div class="cart-row">
               <div>
-                <div style="font-weight: 600;">${prod.name}</div>
-                <div style="color: var(--muted); font-size: 0.8rem;">$${prod.price.toFixed(2)}/${prod.unit} × ${qty} ${prod.unit}</div>
+                <div style="font-weight:700;">${item.name}</div>
+                <div class="card-meta">$${item.price.toFixed(2)}/${item.unit} × ${qty}</div>
               </div>
-              <div class="qty-controls">
-                <button class="qty-btn" type="button" onclick="changeQty('${id}', -1)">-</button>
+              <div class="qty-box">
+                <button class="qty-mini" type="button" onclick="stepItem('${id}', -1)">−</button>
                 <span>${qty}</span>
-                <button class="qty-btn" type="button" onclick="changeQty('${id}', 1)">+</button>
-                <strong style="margin-left: 4px;">$${lineTotal.toFixed(2)}</strong>
+                <button class="qty-mini" type="button" onclick="stepItem('${id}', 1)">+</button>
+                <strong style="margin-left:4px;">$${line.toFixed(2)}</strong>
               </div>
             </div>
           `;
         }).join("");
       }
 
-      const { subtotal, totalWeight, deliveryFee, total } = getTotals();
-      const method = document.getElementById("delivery-method").value;
+      const delivery = subtotal === 0 ? 0 : subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+      const total = subtotal + delivery;
 
-      const deliveryLabel =
-        subtotal === 0
-          ? "$0.00 CAD"
-          : method !== "Edmonton Delivery"
-            ? "FREE (Pickup)"
-            : deliveryFee === 0
-              ? "FREE ($100+)"
-              : formatCAD(deliveryFee);
-
-      document.getElementById("total-weight").textContent = `${totalWeight} lb`;
-      document.getElementById("subtotal").textContent = formatCAD(subtotal);
-      document.getElementById("delivery-fee").textContent = deliveryLabel;
-      document.getElementById("total").textContent = formatCAD(total);
-
-      document.getElementById("live-cart-weight").textContent = `${totalWeight} lb`;
-      document.getElementById("live-cart-subtotal").textContent = formatCAD(subtotal);
-      document.getElementById("live-cart-delivery").textContent = deliveryLabel;
-      document.getElementById("live-cart-total").textContent = formatCAD(total);
+      document.getElementById("header-cart-count").textContent = String(count);
+      document.getElementById("cart-subtotal").textContent = money(subtotal);
+      document.getElementById("cart-delivery").textContent = subtotal > 0 && delivery === 0 ? "FREE" : money(delivery);
+      document.getElementById("cart-total").textContent = money(total);
     }
 
-    function buildOrderSummary() {
-      const entries = Object.entries(cart).filter(([id, qty]) => qty > 0 && Boolean(findProduct(id)));
-      const name = document.getElementById("customer-name").value.trim();
-      const phone = document.getElementById("customer-phone").value.trim();
-      const method = document.getElementById("delivery-method").value;
-      const address = document.getElementById("delivery-address").value.trim();
-      const notes = document.getElementById("order-notes").value.trim();
-      const { subtotal, totalWeight, deliveryFee, total } = getTotals();
+    function buildSummaryText() {
+      const entries = Object.entries(cart).filter(([id, qty]) => qty > 0 && CATALOG_LOOKUP.has(id));
+      const name = document.getElementById("full-name").value.trim();
+      const phone = document.getElementById("phone-number").value.trim();
+      const email = document.getElementById("email-addr").value.trim();
+      const date = document.getElementById("event-date").value;
+      const address = document.getElementById("delivery-addr").value.trim();
+      const payment = document.getElementById("payment-choice").value;
+      const notes = document.getElementById("extra-details").value.trim();
 
-      const lines = [
-        "EMBER & GATHERER — ORDER SUMMARY",
+      let subtotal = 0;
+      const itemLines = entries.map(([id, qty]) => {
+        const item = CATALOG_LOOKUP.get(id);
+        const line = item.price * qty;
+        subtotal += line;
+        return `- ${item.name} (${qty} ${item.unit} @ $${item.price.toFixed(2)}) = $${line.toFixed(2)} CAD`;
+      });
+
+      const delivery = subtotal === 0 ? 0 : subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+      const total = subtotal + delivery;
+
+      return [
+        "EMBER & GATHERER — ORDER / QUOTE REQUEST",
         `Name: ${name || "-"}`,
         `Phone: ${phone || "-"}`,
-        `Fulfillment: ${method}`,
-        method === "Edmonton Delivery" ? `Address: ${address || "-"}` : null,
-        "Items:",
-        ...entries.map(([id, qty]) => {
-          const prod = findProduct(id);
-          return `- ${prod.name}: ${qty} ${prod.unit} @ $${prod.price.toFixed(2)}/${prod.unit} = $${(prod.price * qty).toFixed(2)} CAD`;
-        }),
-        `Total Weight: ${totalWeight} lb`,
-        `Subtotal: ${formatCAD(subtotal)}`,
-        `Delivery: ${deliveryFee === 0 ? "FREE" : formatCAD(deliveryFee)}`,
-        `Total: ${formatCAD(total)}`,
-        notes ? `Notes: ${notes}` : null
-      ].filter(Boolean);
-
-      return lines.join("\n");
+        email ? `Email: ${email}` : null,
+        date ? `Event / Delivery Date: ${date}` : null,
+        `Address: ${address || "-"}`,
+        `Payment: ${payment}`,
+        `e-Transfer: ${ETRANSFER_EMAIL}`,
+        `Square Link: ${SQUARE_URL}`,
+        "Selections:",
+        ...(itemLines.length ? itemLines : ["- No items in cart (custom quote / inquiry)"]),
+        `Subtotal: ${money(subtotal)}`,
+        `Delivery: ${subtotal > 0 && delivery === 0 ? "FREE" : money(delivery)}`,
+        `Total: ${money(total)}`,
+        notes ? `Details: ${notes}` : null
+      ].filter(Boolean).join("\n");
     }
 
-    document.getElementById("catalog-search").addEventListener("input", () => {
-      currentPage = 1;
-      renderCatalog();
+    // Events
+    document.querySelectorAll("#menu-tabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#menu-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        menuPage = 1;
+        renderCompleteMenu();
+      });
     });
 
-    document.getElementById("catalog-category").addEventListener("change", () => {
-      currentPage = 1;
-      renderCatalog();
+    document.getElementById("menu-search").addEventListener("input", () => { menuPage = 1; renderCompleteMenu(); });
+    document.getElementById("menu-category").addEventListener("change", () => { menuPage = 1; renderCompleteMenu(); });
+    document.getElementById("menu-sort").addEventListener("change", () => { menuPage = 1; renderCompleteMenu(); });
+    document.getElementById("menu-prev").addEventListener("click", () => { if (menuPage > 1) { menuPage--; renderCompleteMenu(); } });
+    document.getElementById("menu-next").addEventListener("click", () => { menuPage++; renderCompleteMenu(); });
+
+    document.getElementById("calc-package").addEventListener("change", syncCalculator);
+    document.getElementById("calc-guests").addEventListener("input", syncCalculator);
+    document.getElementById("guests-minus").addEventListener("click", () => {
+      const inp = document.getElementById("calc-guests");
+      inp.value = String(Math.max(1, (parseInt(inp.value, 10) || 1) - 5));
+      syncCalculator();
+    });
+    document.getElementById("guests-plus").addEventListener("click", () => {
+      const inp = document.getElementById("calc-guests");
+      inp.value = String((parseInt(inp.value, 10) || 0) + 5);
+      syncCalculator();
     });
 
-    document.getElementById("prev-page-btn").addEventListener("click", () => {
-      if (currentPage > 1) {
-        currentPage -= 1;
-        renderCatalog();
-      }
-    });
-
-    document.getElementById("next-page-btn").addEventListener("click", () => {
-      currentPage += 1;
-      renderCatalog();
-    });
-
-    document.getElementById("calc-item").addEventListener("change", updateCalculator);
-    document.getElementById("calc-lbs").addEventListener("input", updateCalculator);
-    document.getElementById("calc-guests").addEventListener("input", updateCalculator);
-
-    document.getElementById("calc-add-btn").addEventListener("click", () => {
-      const id = document.getElementById("calc-item").value;
-      const lbs = Math.max(0.5, parseFloat(document.getElementById("calc-lbs").value) || 1);
-      addToCart(id, lbs);
-    });
-
-    document.getElementById("delivery-method").addEventListener("change", (e) => {
-      const isDelivery = e.target.value === "Edmonton Delivery";
-      const addrGroup = document.getElementById("address-group");
-      const addrInput = document.getElementById("delivery-address");
-      addrGroup.style.display = isDelivery ? "block" : "none";
-      addrInput.required = isDelivery;
-      renderCart();
+    document.getElementById("add-estimate-btn").addEventListener("click", () => {
+      const sel = document.getElementById("calc-package");
+      const rate = parseFloat(sel.value) || 30;
+      const guests = Math.max(1, parseInt(document.getElementById("calc-guests").value, 10) || 1);
+      const label = sel.options[sel.selectedIndex].text.split("—")[0].trim();
+      const customId = `est-${rate}-${guests}`;
+      CATALOG_LOOKUP.set(customId, {
+        id: customId,
+        name: `${label} Estimate (${guests} guests)`,
+        price: rate,
+        unit: "guest"
+      });
+      addItem(customId, guests);
     });
 
     document.getElementById("clear-cart-btn").addEventListener("click", () => {
       cart = {};
       saveCart();
       renderCart();
-      document.getElementById("order-confirmation").style.display = "none";
     });
 
-    document.getElementById("copy-order-btn").addEventListener("click", async () => {
-      const summary = buildOrderSummary();
-      const box = document.getElementById("order-confirmation");
+    document.getElementById("copy-summary-btn").addEventListener("click", async () => {
+      const text = buildSummaryText();
+      const out = document.getElementById("order-output");
       try {
-        await navigator.clipboard.writeText(summary);
-        box.style.display = "block";
-        box.textContent = "Order summary copied to clipboard:\n\n" + summary;
+        await navigator.clipboard.writeText(text);
+        out.style.display = "block";
+        out.textContent = "Copied to clipboard:\n\n" + text;
       } catch (_) {
-        box.style.display = "block";
-        box.textContent = summary;
+        out.style.display = "block";
+        out.textContent = text;
       }
     });
 
-    document.getElementById("order-form").addEventListener("submit", (e) => {
+    document.getElementById("checkout-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const entries = Object.entries(cart).filter(([id, qty]) => qty > 0 && Boolean(findProduct(id)));
-      const box = document.getElementById("order-confirmation");
-
-      if (entries.length === 0) {
-        box.style.display = "block";
-        box.textContent = "Please add at least one item to your order first.";
-        return;
-      }
-
-      const summary = buildOrderSummary();
-      box.style.display = "block";
-      box.textContent =
-        "Order ready! Call 368-399-2562 or 780-818-6312 (8:00 AM – 6:00 PM):\n\n" +
-        summary;
+      const text = buildSummaryText();
+      const out = document.getElementById("order-output");
+      out.style.display = "block";
+      out.textContent =
+        `Order request prepared! Call +1 (368) 399-2562 or +1 (780) 818-6312 (8:00 AM – 6:00 PM), send e-Transfer to ${ETRANSFER_EMAIL}, or pay via Square (${SQUARE_URL}):\n\n` +
+        text;
     });
 
-    renderSmokedMenu();
-    renderCateringPackages();
-    renderCatalog();
-    populateCalculatorSelect();
+    renderSmokehouse();
+    renderPackages();
+    renderCompleteMenu();
+    renderGallery();
+    syncCalculator();
     renderCart();
   </script>
 </body>
