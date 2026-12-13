@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>Ember &amp; Gatherer — Smokehouse and Catering</title>
   <style>
     :root {
@@ -31,10 +32,7 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 18px 0;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 16px 0;
     }
     .container { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
     .top-bar {
@@ -49,11 +47,18 @@
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-size: 0.88rem;
       font-weight: 600;
     }
-    .nav-links a { text-decoration: none; padding: 6px 10px; border-radius: 8px; background: var(--soft); color: var(--text); }
+    .nav-links a {
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
     .nav-links a:hover { background: var(--border); }
     .meta-strip {
       margin-top: 10px;
@@ -61,7 +66,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px;
       font-size: 0.88rem;
       color: var(--muted);
     }
@@ -75,7 +80,7 @@
       font-size: 0.92rem;
     }
 
-    section { margin-top: 32px; }
+    section { margin-top: 28px; }
     .section-heading {
       display: flex;
       flex-wrap: wrap;
@@ -90,12 +95,12 @@
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 14px;
     }
     .packages-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 16px;
     }
     .card {
@@ -120,7 +125,7 @@
     .card-photo.hidden { display: none; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title { font-size: 1rem; font-weight: 700; }
-    .card-desc { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
     .badge-new {
       background: var(--badge);
       color: var(--badge-text);
@@ -162,6 +167,7 @@
       border-radius: 6px;
       cursor: pointer;
     }
+    .btn-clear:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .toolbar {
       display: flex;
@@ -177,7 +183,7 @@
       background: var(--card);
       color: var(--text);
       font-size: 0.9rem;
-      min-width: 200px;
+      min-width: 210px;
     }
     .pagination-bar {
       display: flex;
@@ -290,15 +296,13 @@
           <a href="#catering-packages">Catering (4 Packages)</a>
           <a href="#full-catalog">100+ Items</a>
           <a href="#calculator-section">Calculator</a>
-          <a href="#checkout-section">Order &amp; Payment</a>
+          <a href="#order-section">Order &amp; Contact</a>
         </nav>
       </div>
 
       <div class="meta-strip">
         <span><strong>Hours:</strong> 8:00 AM – 6:00 PM</span>
         <span><strong>Call to order:</strong> <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a></span>
-        <span><strong>e-Transfer:</strong> am4687383@gmail.com</span>
-        <span><strong>Square:</strong> <a href="https://square.link/u/gsUisL06?src=sheet" target="_blank" rel="noopener noreferrer">Pay via Square</a></span>
       </div>
 
       <div class="delivery-banner">
@@ -312,7 +316,7 @@
     <section id="smoked-menu" aria-label="Smoked Delicacies Menu">
       <div class="section-heading">
         <h1>Smoked Delicacies Menu</h1>
-        <span class="section-note">Prices in CAD per lb of finished product.</span>
+        <span class="section-note">Fresh from the smoker tonight in Edmonton • Prices in CAD per lb of finished product.</span>
       </div>
       <div class="grid-cards" id="smoked-menu-grid"></div>
     </section>
@@ -321,7 +325,7 @@
     <section id="catering-packages" aria-label="Catering Packages">
       <div class="section-heading">
         <h2>Catering Packages (4 Packages)</h2>
-        <span class="section-note">Custom event smokehouse catering in Edmonton</span>
+        <span class="section-note">Event &amp; group catering packages in Edmonton</span>
       </div>
       <div class="packages-grid" id="catering-grid"></div>
     </section>
@@ -330,7 +334,7 @@
     <section id="full-catalog" aria-label="Full Smokehouse and Pantry Catalog">
       <div class="section-heading">
         <h2>Full Smokehouse &amp; Specialty Catalog (100+ Items)</h2>
-        <span class="section-note" id="catalog-count-label">105 items with photo slots</span>
+        <span class="section-note" id="catalog-count-label">108 items with photo slots</span>
       </div>
 
       <div class="toolbar">
@@ -376,7 +380,7 @@
             <input id="calc-lbs" type="number" min="0.5" step="0.5" value="5" />
           </div>
           <div class="form-group">
-            <label for="calc-guests">Estimated Guests (optional)</label>
+            <label for="calc-guests">Estimated Guests</label>
             <input id="calc-guests" type="number" min="1" step="1" value="10" />
           </div>
 
@@ -423,8 +427,8 @@
       </div>
     </section>
 
-    <!-- 5. CART & ONLINE PAYMENT (SQUARE, E-TRANSFER, CALL) -->
-    <section id="checkout-section" aria-label="Order and Online Payment">
+    <!-- 5. CART & CALL / ORDER REQUEST -->
+    <section id="order-section" aria-label="Order and Contact">
       <div class="two-col">
         <div class="panel">
           <div class="panel-header">
@@ -452,15 +456,13 @@
           </div>
 
           <div class="note-box">
-            <strong>e-Transfer:</strong> am4687383@gmail.com<br />
-            <strong>Square Online:</strong> <a href="https://square.link/u/gsUisL06?src=sheet" target="_blank" rel="noopener noreferrer">https://square.link/u/gsUisL06?src=sheet</a><br />
-            <strong>Phone:</strong> <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a>
+            <strong>Call to order:</strong> <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h2>Checkout &amp; Payment</h2>
+            <h2>Order Request &amp; Call</h2>
           </div>
 
           <form id="order-form">
@@ -488,25 +490,15 @@
             </div>
 
             <div class="form-group">
-              <label for="payment-method">Payment Method</label>
-              <select id="payment-method" name="paymentMethod">
-                <option value="Square">Square Online Payment</option>
-                <option value="Interac e-Transfer">Interac e-Transfer (am4687383@gmail.com)</option>
-                <option value="Cash on Delivery / Pickup">Cash on Delivery / Pickup</option>
-              </select>
-            </div>
-
-            <div class="form-group">
               <label for="order-notes">Notes (optional)</label>
-              <textarea id="order-notes" name="orderNotes" rows="2" placeholder="Delivery time window, slicing preference, etc."></textarea>
+              <textarea id="order-notes" name="orderNotes" rows="2" placeholder="Guests count, event type, delivery time, slicing preference..."></textarea>
             </div>
 
             <div class="checkout-actions">
-              <button class="btn btn-primary" type="submit" id="submit-order-btn">Pay Online with Square</button>
-              <a class="btn btn-secondary" href="https://square.link/u/gsUisL06?src=sheet" target="_blank" rel="noopener noreferrer">Open Square Payment Link</a>
+              <button class="btn btn-primary" type="submit">Prepare Order Summary</button>
               <button class="btn btn-secondary" type="button" id="copy-order-btn">Copy Order Summary</button>
-              <a class="btn btn-secondary" href="tel:+13683992562">Call: 368-399-2562</a>
-              <a class="btn btn-secondary" href="tel:+17808186312">Call: 780-818-6312</a>
+              <a class="btn btn-secondary" href="tel:+13683992562">Call to Order: 368-399-2562</a>
+              <a class="btn btn-secondary" href="tel:+17808186312">Call to Order: 780-818-6312</a>
             </div>
           </form>
 
@@ -518,18 +510,13 @@
 
   <footer class="container">
     <div><strong>Ember &amp; Gatherer</strong> — Smokehouse and Catering • Hours: 8:00 AM – 6:00 PM</div>
-    <div>
-      Phones: <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a> •
-      e-Transfer: <a href="mailto:am4687383@gmail.com">am4687383@gmail.com</a>
-    </div>
+    <div>Call: <a href="tel:+13683992562">368-399-2562</a> • <a href="tel:+17808186312">780-818-6312</a></div>
   </footer>
 
   <script>
-    const STORAGE_KEY = "ember_gatherer_store_v3";
+    const STORAGE_KEY = "ember_gatherer_store_v5";
     const FREE_DELIVERY_THRESHOLD = 100;
     const STANDARD_DELIVERY_FEE = 15;
-    const SQUARE_PAYMENT_URL = "https://square.link/u/gsUisL06?src=sheet";
-    const ETRANSFER_EMAIL = "am4687383@gmail.com";
 
     const SMOKED_MENU_ITEMS = [
       { id: "salmon", name: "Salmon", price: 26.76, unit: "lb", isNew: false, photo: "images/salmon.jpg" },
@@ -555,7 +542,7 @@
       {
         id: "pkg-gathering",
         name: "Package 1: Gathering Smokehouse Box",
-        desc: "Assorted smoked pork, chicken, sausage, and trimmings for family tables.",
+        desc: "Assorted smoked pork, poultry, sausage, and trimmings for small gatherings.",
         price: 185.00,
         unit: "pkg",
         photo: "images/catering-package-1.jpg"
@@ -563,7 +550,7 @@
       {
         id: "pkg-feast",
         name: "Package 2: Edmonton Feast Platter",
-        desc: "Pork ribs, pork belly, chicken wings & drumsticks, plus baked Ukrainian sausage.",
+        desc: "Pork ribs, pork belly, chicken wings & drumsticks, and baked Ukrainian sausage.",
         price: 320.00,
         unit: "pkg",
         photo: "images/catering-package-2.jpg"
@@ -579,7 +566,7 @@
       {
         id: "pkg-grand",
         name: "Package 4: Grand Catering Spread",
-        desc: "Full-scale event smokehouse spread with custom weight and portioning.",
+        desc: "Full event smokehouse spread with custom weight and serving setup.",
         price: 650.00,
         unit: "pkg",
         photo: "images/catering-package-4.jpg"
@@ -595,14 +582,14 @@
         "Catering Trays",
         "Sides & Rubs"
       ];
-      const items = [...SMOKED_MENU_ITEMS.map((item, idx) => ({
+      const items = SMOKED_MENU_ITEMS.map((item, idx) => ({
         id: "cat-" + item.id,
         name: item.name,
         category: categories[idx % categories.length],
         price: item.price,
         unit: item.unit,
         photo: item.photo
-      }))];
+      }));
 
       for (let i = items.length + 1; i <= 108; i++) {
         const cat = categories[i % categories.length];
@@ -810,7 +797,6 @@
 
       const { subtotal, totalWeight, deliveryFee, total } = getTotals();
       const method = document.getElementById("delivery-method").value;
-      const payment = document.getElementById("payment-method").value;
 
       const deliveryLabel =
         subtotal === 0
@@ -830,14 +816,6 @@
       document.getElementById("live-cart-subtotal").textContent = formatCAD(subtotal);
       document.getElementById("live-cart-delivery").textContent = deliveryLabel;
       document.getElementById("live-cart-total").textContent = formatCAD(total);
-
-      if (payment === "Square") {
-        document.getElementById("submit-order-btn").textContent = "Pay Online with Square";
-      } else if (payment === "Interac e-Transfer") {
-        document.getElementById("submit-order-btn").textContent = "Confirm Order (e-Transfer)";
-      } else {
-        document.getElementById("submit-order-btn").textContent = "Confirm Order";
-      }
     }
 
     function buildOrderSummary() {
@@ -846,7 +824,6 @@
       const phone = document.getElementById("customer-phone").value.trim();
       const method = document.getElementById("delivery-method").value;
       const address = document.getElementById("delivery-address").value.trim();
-      const payment = document.getElementById("payment-method").value;
       const notes = document.getElementById("order-notes").value.trim();
       const { subtotal, totalWeight, deliveryFee, total } = getTotals();
 
@@ -856,9 +833,6 @@
         `Phone: ${phone || "-"}`,
         `Fulfillment: ${method}`,
         method === "Edmonton Delivery" ? `Address: ${address || "-"}` : null,
-        `Payment: ${payment}`,
-        payment === "Interac e-Transfer" ? `e-Transfer Email: ${ETRANSFER_EMAIL}` : null,
-        payment === "Square" ? `Square Link: ${SQUARE_PAYMENT_URL}` : null,
         "Items:",
         ...entries.map(([id, qty]) => {
           const prod = findProduct(id);
@@ -915,8 +889,6 @@
       renderCart();
     });
 
-    document.getElementById("payment-method").addEventListener("change", renderCart);
-
     document.getElementById("clear-cart-btn").addEventListener("click", () => {
       cart = {};
       saveCart();
@@ -941,7 +913,6 @@
       e.preventDefault();
       const entries = Object.entries(cart).filter(([id, qty]) => qty > 0 && Boolean(findProduct(id)));
       const box = document.getElementById("order-confirmation");
-      const payment = document.getElementById("payment-method").value;
 
       if (entries.length === 0) {
         box.style.display = "block";
@@ -951,19 +922,9 @@
 
       const summary = buildOrderSummary();
       box.style.display = "block";
-
-      if (payment === "Square") {
-        box.textContent = "Opening Square payment page...\n\n" + summary;
-        window.open(SQUARE_PAYMENT_URL, "_blank", "noopener,noreferrer");
-      } else if (payment === "Interac e-Transfer") {
-        box.textContent =
-          `Send Interac e-Transfer to ${ETRANSFER_EMAIL} or call 368-399-2562 / 780-818-6312 (8:00 AM – 6:00 PM):\n\n` +
-          summary;
-      } else {
-        box.textContent =
-          `Order ready! Call 368-399-2562 or 780-818-6312 (8:00 AM – 6:00 PM) if needed:\n\n` +
-          summary;
-      }
+      box.textContent =
+        "Order ready! Call 368-399-2562 or 780-818-6312 (8:00 AM – 6:00 PM):\n\n" +
+        summary;
     });
 
     renderSmokedMenu();
