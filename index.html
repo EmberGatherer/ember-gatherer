@@ -419,7 +419,7 @@ footer .social-links{margin:12px 0 18px}
    <span><b>EMBER &amp; GATHERER</b><small>SMOKEHOUSE &amp; CATERING</small></span>
   </a>
   <nav class="navlinks" id="siteNav" aria-label="Main navigation">
-   <a href="#about">About</a><a href="#packages">Packages</a><a href="#menu">Full Menu</a><a href="#smokehouse">Smokehouse</a><a href="#gallery">Gallery</a><a href="#order">Order</a>
+   <a href="#smokehouse">Smokehouse / Копченості</a><a href="#packages">Catering / Кейтеринг</a><a href="#menu">Full Menu</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#order">Order</a>
   </nav>
   <button class="mobile-menu" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   <a class="btn cart-pill" href="#cart">Cart <span class="cart-count" id="cartCount">0</span></a>
@@ -445,8 +445,12 @@ footer .social-links{margin:12px 0 18px}
  </div>
 </section>
 
-<div id="aboutSectionMount"></div>
-
+<section id="smokehouse">
+ <div class="wrap">
+  <div class="section-head"><div><span class="kicker">Low &amp; slow · made with care</span><h2>Smokehouse &amp; BBQ</h2><p>Fresh smoked meats and seafood, including our oven-baked Ukrainian pork sausage. Prices are in CAD per pound of finished product.</p></div><span class="badge">17 Smokehouse Items</span></div>
+  <div class="smoke-grid" id="smokeGrid"></div>
+ </div>
+</section>
 
 <section id="packages">
  <div class="wrap">
@@ -455,6 +459,12 @@ footer .social-links{margin:12px 0 18px}
  </div>
 
 </section>
+
+
+<div id="aboutSectionMount"></div>
+
+
+
 
 <div class="sample-modal" id="packageSampleModal" hidden role="dialog" aria-modal="true" aria-labelledby="packageSampleTitle">
  <div class="sample-modal-backdrop" onclick="closePackageSample()"></div>
@@ -484,12 +494,7 @@ footer .social-links{margin:12px 0 18px}
  </div>
 </section>
 
-<section id="smokehouse">
- <div class="wrap">
-  <div class="section-head"><div><span class="kicker">Low &amp; slow · made with care</span><h2>Smokehouse &amp; BBQ</h2><p>Fresh smoked meats and seafood, including our oven-baked Ukrainian pork sausage. Prices are in CAD per pound of finished product.</p></div><span class="badge">17 Smokehouse Items</span></div>
-  <div class="smoke-grid" id="smokeGrid"></div>
- </div>
-</section>
+
 
 <section id="gallery">
  <div class="wrap">
@@ -534,7 +539,7 @@ footer .social-links{margin:12px 0 18px}
    <div class="field"><label for="orderNotes">Additional Details</label><textarea id="orderNotes" placeholder="Guest count, event type, dietary requests, pickup or delivery notes…"></textarea></div>
    <div class="stripe-panel">
     <div><span class="kicker">Secure online payment</span><h3>Pay online with Square</h3>
-    <p>When Stripe Checkout is connected, customers can pay securely by card through Square. Your card details are handled by Square, not stored on this website.</p></div>
+    <p>Pay securely using our Square payment link. Your card details are handled by Square, not stored on this website.</p></div>
     <button class="btn stripe-btn" type="button" onclick="startSquareCheckout()">Continue to Secure Payment</button>
     <p id="stripeStatus" class="notice" aria-live="polite">Secure Square Checkout will open on Square’s hosted payment page.</p>
    </div>
@@ -897,25 +902,17 @@ function submitOrder(){
  const link=document.createElement('a');link.href=sms;link.className='btn';link.textContent='Send Order by Text Message';link.style.marginTop='12px';
  const status=document.getElementById('orderStatus');status.appendChild(document.createElement('br'));status.appendChild(link);
 }
-const SQUARE_CHECKOUT_ENDPOINT = '/api/create-square-checkout';
-async function startSquareCheckout(){
- if(!cart.length){alert('Your cart is empty. Add items before paying.');return;}
+const SQUARE_PAYMENT_LINK = 'https://square.link/u/gsUisL06?src=sheet';
+function startSquareCheckout(){
+ if(!cart.length){alert('Please add items to your cart before paying.');return;}
  if(customMenuMode && subtotal()<600){alert('Custom Menu requires a minimum food and beverage order of $600 CAD before GST.');return;}
  const name=document.getElementById('customerName').value.trim();
  const phone=document.getElementById('customerPhone').value.trim();
- const email=document.getElementById('customerEmail').value.trim();
  const address=document.getElementById('orderAddress').value.trim();
  if(!name||!phone||!address){alert('Please enter your name, phone number and delivery address first.');return;}
  const status=document.getElementById('stripeStatus');
- const payload={customer:{name,phone,email,address,eventDate:document.getElementById('orderDate').value,notes:document.getElementById('orderNotes').value},customMenuMode,items:cart.map(x=>({type:x.type||'menu',id:x.id||null,quantity:x.qty||1,packageKey:x.packageKey||null,guests:x.guests||null,smokeIndex:Number.isInteger(x.smokeIndex)?x.smokeIndex:null,lbs:x.lbs||null}))};
- try{
-  status.textContent='Connecting securely to Square…';
-  const response=await fetch(SQUARE_CHECKOUT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||('Checkout request failed ('+response.status+').'));
-  if(!result.url||!String(result.url).startsWith('https://'))throw new Error('Square did not return a valid secure checkout URL.');
-  window.location.href=result.url;
- }catch(error){status.textContent='Payment could not be started: '+error.message+' Your cart has been kept.';}
+ status.textContent='Opening our secure Square payment page…';
+ window.location.href=SQUARE_PAYMENT_LINK;
 }
 function copyOrder(){
  const field=document.getElementById('orderSummary');
